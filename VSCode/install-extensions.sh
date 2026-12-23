@@ -1,21 +1,22 @@
 #!/bin/bash
+# Use the Flatpak when there is no `code` command (aliases don't reach scripts)
+if command -v code >/dev/null; then
+    vscode=(code)
+else
+    vscode=(flatpak run com.visualstudio.code)
+fi
+
 echo
 echo VS Code Extensions:
 echo -------------------
 # Tools
-code --install-extension eamodio.gitlens
-code --install-extension Tyriar.shell-launcher
-#code --install-extension Gruntfuggly.todo-tree
+"${vscode[@]}" --install-extension eamodio.gitlens
 # Language support
-code --install-extension ms-vscode.csharp
-code --install-extension ms-vscode.Go
-code --install-extension ms-vscode.notepadplusplus-keybindings
-code --install-extension ms-python.python
-code --install-extension mauve.terraform
-# code --install-extension yzhang-gh.vscode-markdown
-# code --install-extension marcostazi.VS-code-vagrantfile
+"${vscode[@]}" --install-extension golang.go
+"${vscode[@]}" --install-extension ms-python.python
 # Usability
-code --install-extension stuart.unique-window-colors
-code --install-extension yzhang.markdown-all-in-one
+"${vscode[@]}" --install-extension stuart.unique-window-colors
+"${vscode[@]}" --install-extension streetsidesoftware.code-spell-checker
+"${vscode[@]}" --install-extension streetsidesoftware.code-spell-checker-spanish
 echo
 echo done
